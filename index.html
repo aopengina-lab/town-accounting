@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>町内会会計｜かんたん管理</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1 class="app-title">町内会会計</h1>
+        <p id="orgSubtitle" class="app-subtitle">2027年度・町内会管理</p>
+      </div>
+      <button id="seedBtn" class="ghost-btn" type="button">サンプル読込</button>
+    </header>
+
+    <main class="container">
+      <!-- タブ1: 入力 -->
+      <section id="tab-input" class="tab-panel is-active" aria-label="入力">
+        <div class="balance-card">
+          <div class="balance-label">現在の残高</div>
+          <div id="balanceValue" class="balance-value">¥0</div>
+          <div class="balance-sub">
+            <span>収入合計: <strong id="incomeTotal">¥0</strong></span>
+            <span>支出合計: <strong id="expenseTotal">¥0</strong></span>
+          </div>
+        </div>
+
+        <div class="action-grid">
+          <button id="openIncomeBtn" class="action-btn action-income" type="button">
+            ＋ 収入を記録
+          </button>
+          <button id="openExpenseBtn" class="action-btn action-expense" type="button">
+            － 支出を記録
+          </button>
+        </div>
+
+        <details class="ai-box">
+          <summary class="ai-summary">AIレシート読み取り（コピペ用プロンプト）</summary>
+          <div class="ai-body">
+            <p class="notice">
+              <strong>注意：</strong>レシートや領収書に氏名・住所・口座番号が写っている場合は、隠してからAIに送ってください。
+            </p>
+            <textarea id="aiPromptText" class="prompt-area" rows="5" readonly></textarea>
+            <button id="copyPromptBtn" class="secondary-btn" type="button">
+              プロンプトをコピー
+            </button>
+          </div>
+        </details>
+
+        <form id="entryForm" class="card form-card hidden">
+          <div class="form-head">
+            <h2 id="formTitle" class="section-title">支出を記録</h2>
+            <button id="closeFormBtn" class="ghost-btn" type="button">閉じる</button>
+          </div>
+          <input type="hidden" id="entryType" value="expense" />
+
+          <label class="field">
+            <span>日付</span>
+            <input type="date" id="entryDate" required />
+          </label>
+
+          <label class="field">
+            <span>金額（円）</span>
+            <input type="number" id="entryAmount" min="1" step="1" placeholder="例: 3480" required />
+          </label>
+
+          <label class="field">
+            <span>費目</span>
+            <select id="entryCategory"></select>
+          </label>
+
+          <label class="field">
+            <span>内容（メモ）</span>
+            <input type="text" id="entryMemo" placeholder="例: 清掃用ごみ袋・お茶代" />
+          </label>
+
+          <button class="primary-btn" type="submit">保存する</button>
+        </form>
+
+        <div class="card">
+          <h2 class="section-title">直近の記録</h2>
+          <ul id="recentList" class="entry-list"></ul>
+        </div>
+      </section>
+
+      <!-- タブ2: まとめ -->
+      <section id="tab-summary" class="tab-panel" aria-label="まとめ">
+        <div class="card">
+          <h2 class="section-title">基本設定</h2>
+          <div class="grid-2">
+            <label class="field">
+              <span>町内会名</span>
+              <input type="text" id="orgNameInput" placeholder="例: 中央町内会" />
+            </label>
+            <label class="field">
+              <span>年度</span>
+              <input type="text" id="fiscalYearInput" placeholder="例: 2027年度" />
+            </label>
+          </div>
+          <button id="saveMetaBtn" class="secondary-btn" type="button">設定を保存</button>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">費目別の集計（支出・予算消化）</h2>
+          <div id="categorySummary" class="summary-list"></div>
+        </div>
+      </section>
+
+      <!-- タブ3: AI・印刷 -->
+      <section id="tab-export" class="tab-panel" aria-label="AI・印刷">
+        <div class="card">
+          <h2 class="section-title">収支報告書（下書き）</h2>
+          <textarea id="reportText" class="report-area" rows="10" readonly></textarea>
+          <div class="button-row">
+            <button id="copyReportBtn" class="primary-btn" type="button">報告書をコピー</button>
+            <button id="downloadCsvBtn" class="secondary-btn" type="button">CSVダウンロード</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">バックアップ・管理</h2>
+          <div class="button-row">
+            <button id="exportJsonBtn" class="secondary-btn" type="button">JSON保存</button>
+            <label class="secondary-btn file-label">
+              JSON復元
+              <input type="file" id="importJsonInput" accept="application/json" hidden />
+            </label>
+          </div>
+          <button id="resetAllBtn" class="danger-btn" type="button">全データをリセット</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="メインナビゲーション">
+      <button class="nav-btn is-active" data-tab="input" type="button">入力</button>
+      <button class="nav-btn" data-tab="summary" type="button">まとめ</button>
+      <button class="nav-btn" data-tab="export" type="button">AI・印刷</button>
+    </nav>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
