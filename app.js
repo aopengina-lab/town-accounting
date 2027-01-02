@@ -311,13 +311,6 @@ $("copyPromptWithPhotoBtn").addEventListener("click", async () => {
   ev.target.value = "";
 });
 
-$("seedBtn").addEventListener("click", () => {
-  state.entries = structuredClone(SAMPLE_ENTRIES);
-  saveState();
-  renderAll();
-  showToast("サンプルデータを読み込みました");
-});
-
 $("resetAllBtn").addEventListener("click", () => {
   if (!confirm("記録をすべて削除しますか？")) return;
   state = structuredClone(DEFAULT_STATE);
