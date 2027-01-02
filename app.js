@@ -131,7 +131,6 @@ function renderAll() {
     })
     .join("");
 
-  $("reportText").value = [
   // Excel風シートの描画
   const todayStr = new Date().toISOString().slice(0, 10).replace(/-/g, "/");
   $("sheetTitle").textContent = `${state.meta.fiscalYear} ${state.meta.orgName} 収支報告書`;
