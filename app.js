@@ -15,13 +15,6 @@ const DEFAULT_STATE = {
   entries: [],
 };
 
-const SAMPLE_ENTRIES = [
-  { id: "s1", type: "income", date: "2027-01-10", amount: 150000, category: "会費収入", memo: "班別会費まとめ" },
-  { id: "s2", type: "expense", date: "2027-01-15", amount: 3480, category: "消耗品費", memo: "公園清掃ごみ袋" },
-  { id: "s3", type: "expense", date: "2027-01-22", amount: 6120, category: "光熱費", memo: "集会所電気代" },
-  { id: "s4", type: "expense", date: "2027-02-05", amount: 11800, category: "集会・行事費", memo: "防災訓練お茶代" },
-];
-
 let state = loadState();
 
 const $ = (id) => document.getElementById(id);
