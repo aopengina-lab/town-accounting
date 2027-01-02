@@ -48,6 +48,21 @@
               プロンプトをコピー
             </button>
           </div>
+                  <div class="card">
+          <h2 class="section-title">レシート撮影（カメラ）</h2>
+          <p class="notice">
+            氏名・住所・口座番号が写っている場合は指や付箋で隠してから撮影してください。
+          </p>
+          <label class="secondary-btn file-label">
+            カメラでレシートを撮影
+            <input id="receiptCameraInput" type="file" accept="image/*" capture="environment" hidden />
+          </label>
+          <img id="receiptPreview" class="receipt-preview hidden" alt="撮影したレシート" />
+          <div class="button-row" style="margin-top: 10px;">
+            <button id="copyPromptWithPhotoBtn" class="primary-btn" type="button">AI用プロンプトをコピー</button>
+            <button id="clearReceiptBtn" class="ghost-btn" type="button">写真を消す</button>
+          </div>
+        </div>
         </details>
 
         <form id="entryForm" class="card form-card hidden">
