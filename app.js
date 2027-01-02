@@ -132,14 +132,40 @@ function renderAll() {
     .join("");
 
   $("reportText").value = [
-    `${state.meta.fiscalYear} ${state.meta.orgName} 収支報告書（下書き）`,
-    "----------------------------------------",
-    `収入合計: ${fmtYen(income)}`,
-    `支出合計: ${fmtYen(expense)}`,
-    `差引残高: ${fmtYen(balance)}`,
+  // Excel風シートの描画
+  const todayStr = new Date().toISOString().slice(0, 10).replace(/-/g, "/");
+  $("sheetTitle").textContent = `${state.meta.fiscalYear} ${state.meta.orgName} 収支報告書`;
+  $("sheetOrg").textContent = `団体名：${state.meta.orgName}`;
+  $("sheetDate").textContent = `作成日：${todayStr}`;
+
+  $("sheetBody").innerHTML = sorted.length
+    ? sorted
+        .map(
+          (e) => `
+        <tr>
+          <td>${e.date}</td>
+          <td>${e.type === "income" ? "収入" : "支出"}</td>
+          <td>${escapeHtml(e.category)}</td>
+          <td>${escapeHtml(e.memo || "-")}</td>
+          <td class="num">${fmtYen(e.amount)}</td>
+        </tr>`
+        )
+        .join("")
+    : `<tr><td colspan="5" style="text-align:center;color:#64748b;">データがありません</td></tr>`;
+
+  $("sheetIncome").textContent = fmtYen(income);
+  $("sheetExpense").textContent = fmtYen(expense);
+  $("sheetBalance").textContent = fmtYen(balance);
+
+  // コピー用テキスト（裏で保持）
+  window._latestReportText = [
+    `${state.meta.fiscalYear} ${state.meta.orgName} 収支報告書`,
+    `収入合計\t${income}`,
+    `支出合計\t${expense}`,
+    `差引残高\t${balance}`,
     "",
-    "【明細】",
-    ...sorted.map((e) => `${e.date} | ${e.type === "income" ? "収入" : "支出"} | ${e.category} | ${fmtYen(e.amount)} | ${e.memo || ""}`),
+    "日付\t区分\t費目\t内容\t金額",
+    ...sorted.map((e) => `${e.date}\t${e.type === "income" ? "収入" : "支出"}\t${e.category}\t${e.memo || ""}\t${e.amount}`),
   ].join("\n");
 }
 
