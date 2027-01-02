@@ -268,7 +268,43 @@ $("importJsonInput").addEventListener("change", async (ev) => {
       meta: { ...DEFAULT_STATE.meta, ...(data.meta || {}) },
       entries: data.entries,
     };
-    saveState();
+let currentReceiptUrl = "";
+
+$("clearSampleBtn").addEventListener("click", () => {
+  const sampleIds = new Set(SAMPLE_ENTRIES.map((e) => e.id));
+  state.entries = state.entries.filter((e) => !sampleIds.has(e.id));
+  saveState();
+  renderAll();
+  showToast("サンプルデータを消去しました");
+});
+
+$("receiptCameraInput").addEventListener("change", (ev) => {
+  const file = ev.target.files?.[0];
+  if (!file) return;
+  if (currentReceiptUrl) URL.revokeObjectURL(currentReceiptUrl);
+  currentReceiptUrl = URL.createObjectURL(file);
+  const img = $("receiptPreview");
+  img.src = currentReceiptUrl;
+  img.classList.remove("hidden");
+  showToast("レシート写真を読み込みました");
+});
+
+$("clearReceiptBtn").addEventListener("click", () => {
+  if (currentReceiptUrl) {
+    URL.revokeObjectURL(currentReceiptUrl);
+    currentReceiptUrl = "";
+  }
+  $("receiptCameraInput").value = "";
+  const img = $("receiptPreview");
+  img.removeAttribute("src");
+  img.classList.add("hidden");
+  showToast("写真を消しました");
+});
+
+$("copyPromptWithPhotoBtn").addEventListener("click", async () => {
+  await navigator.clipboard?.writeText($("aiPromptText").value);
+  showToast("AIチャットに画像を貼って使ってください");
+});    saveState();
     renderAll();
     showToast("復元しました");
   } catch {
