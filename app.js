@@ -271,11 +271,22 @@ $("importJsonInput").addEventListener("change", async (ev) => {
 let currentReceiptUrl = "";
 
 $("clearSampleBtn").addEventListener("click", () => {
-  const sampleIds = new Set(SAMPLE_ENTRIES.map((e) => e.id));
-  state.entries = state.entries.filter((e) => !sampleIds.has(e.id));
+  const sampleIds = new Set(SAMPLE_ENTRIES.map((e) => e.id).filter(Boolean));
+  const sampleSignatures = new Set(
+    SAMPLE_ENTRIES.map((e) => `${e.date}|${e.type}|${e.category}|${e.amount}|${e.memo || ""}`)
+  );
+
+  const beforeCount = state.entries.length;
+  state.entries = state.entries.filter((e) => {
+    const byId = e.id && sampleIds.has(e.id);
+    const sig = `${e.date}|${e.type}|${e.category}|${e.amount}|${e.memo || ""}`;
+    return !(byId || sampleSignatures.has(sig));
+  });
+
   saveState();
   renderAll();
-  showToast("サンプルデータを消去しました");
+  const removed = beforeCount - state.entries.length;
+  showToast(removed > 0 ? `サンプルを${removed}件消去しました` : "消去対象のサンプルがありません");
 });
 
 $("receiptCameraInput").addEventListener("change", (ev) => {
