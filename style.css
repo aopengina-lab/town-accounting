@@ -472,7 +472,7 @@ body {
   .form-head,
   .card:not(:first-child) {
     display: none !important;
-  }
+}
   .card {
     border: none;
     padding: 0;
@@ -482,7 +482,12 @@ body {
     border: none;
     padding: 0;
   }
-}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}}
 .receipt-preview {
   display: block;
   width: 100%;
