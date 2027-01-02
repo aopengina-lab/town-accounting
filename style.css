@@ -472,7 +472,7 @@ body {
   .form-head,
   .card:not(:first-child) {
     display: none !important;
-}
+　}
   .card {
     border: none;
     padding: 0;
@@ -501,4 +501,15 @@ body {
 
 .receipt-preview.hidden {
   display: none;
+}
+  .container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.app-header {
+  max-width: 760px;
+  margin: 0 auto;
 }
