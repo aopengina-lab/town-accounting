@@ -270,25 +270,6 @@ $("importJsonInput").addEventListener("change", async (ev) => {
     };
 let currentReceiptUrl = "";
 
-$("clearSampleBtn").addEventListener("click", () => {
-  const sampleIds = new Set(
-    (typeof SAMPLE_ENTRIES !== "undefined" ? SAMPLE_ENTRIES : [])
-      .map((e) => e.id)
-      .filter(Boolean)
-  );
-  const sampleSignatures = new Set(
-    (typeof SAMPLE_ENTRIES !== "undefined" ? SAMPLE_ENTRIES : []).map(
-      (e) => `${e.date}|${e.type}|${e.category}|${Number(e.amount)}|${(e.memo || "").trim()}`
-    )
-  );
-
-  const beforeCount = state.entries.length;
-  state.entries = state.entries.filter((e) => {
-    const byId = e.id && sampleIds.has(e.id);
-    const sig = `${e.date}|${e.type}|${e.category}|${Number(e.amount)}|${(e.memo || "").trim()}`;
-    return !(byId || sampleSignatures.has(sig));
-  });
-
   saveState();
   renderAll();
   const removed = beforeCount - state.entries.length;
