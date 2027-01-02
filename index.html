@@ -109,12 +109,57 @@
       </section>
 
       <!-- タブ3: AI・印刷 -->
+            <!-- タブ3: AI・印刷 -->
       <section id="tab-export" class="tab-panel" aria-label="AI・印刷">
         <div class="card">
-          <h2 class="section-title">収支報告書（下書き）</h2>
-          <textarea id="reportText" class="report-area" rows="10" readonly></textarea>
-          <div class="button-row">
-            <button id="copyReportBtn" class="primary-btn" type="button">報告書をコピー</button>
+          <div class="form-head">
+            <h2 class="section-title">収支報告書（Excel風シート）</h2>
+            <button id="printReportBtn" class="secondary-btn" type="button">印刷 / PDF保存</button>
+          </div>
+
+          <div id="excelReport" class="excel-sheet">
+            <div class="sheet-title" id="sheetTitle">2027年度 町内会 収支決算報告書</div>
+            <div class="sheet-meta">
+              <span id="sheetOrg">団体名：町内会</span>
+              <span id="sheetDate">作成日：----/--/--</span>
+            </div>
+
+            <table class="sheet-table">
+              <thead>
+                <tr>
+                  <th style="width: 18%;">日付</th>
+                  <th style="width: 12%;">区分</th>
+                  <th style="width: 24%;">費目</th>
+                  <th>内容・摘要</th>
+                  <th style="width: 18%;" class="num">金額</th>
+                </tr>
+              </thead>
+              <tbody id="sheetBody"></tbody>
+              <tfoot>
+                <tr class="total-row">
+                  <td colspan="4" class="num">収入合計</td>
+                  <td id="sheetIncome" class="num">¥0</td>
+                </tr>
+                <tr class="total-row">
+                  <td colspan="4" class="num">支出合計</td>
+                  <td id="sheetExpense" class="num">¥0</td>
+                </tr>
+                <tr class="grand-total-row">
+                  <td colspan="4" class="num">差引残高（次年度繰越）</td>
+                  <td id="sheetBalance" class="num">¥0</td>
+                </tr>
+              </tfoot>
+            </table>
+
+            <div class="sheet-sign">
+              <div class="sign-box">会計担当印</div>
+              <div class="sign-box">監査印</div>
+              <div class="sign-box">会長印</div>
+            </div>
+          </div>
+
+          <div class="button-row" style="margin-top: 12px;">
+            <button id="copyReportBtn" class="primary-btn" type="button">表テキストをコピー</button>
             <button id="downloadCsvBtn" class="secondary-btn" type="button">CSVダウンロード</button>
           </div>
         </div>
