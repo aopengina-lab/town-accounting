@@ -238,8 +238,12 @@ $("copyPromptBtn").addEventListener("click", async () => {
 });
 
 $("copyReportBtn").addEventListener("click", async () => {
-  await navigator.clipboard?.writeText($("reportText").value);
-  showToast("報告書をコピーしました");
+  await navigator.clipboard?.writeText(window._latestReportText || "");
+  showToast("Excel貼り付け用テキストをコピーしました");
+});
+
+$("printReportBtn").addEventListener("click", () => {
+  window.print();
 });
 
 $("downloadCsvBtn").addEventListener("click", () => {
